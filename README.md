@@ -66,6 +66,7 @@ Stable and unstable manifolds are computed by solving functional equations:
 │
 ├── a_Driver_Billiard.m                 # Main driver script
 ├── MapManifold_Billiard.m              # Manifold computation and visualization
+├── splitting_angles.m                  # Manifold crossings and splitting angles
 ├── a_plot_full_per.m                   # Plot all periods together
 ├── parmS_FEMap_Billiard.m              # Stable manifold equation residual
 ├── stableNewton_maps_1var_Billiard.m   # Stable manifold Newton solver
@@ -201,7 +202,7 @@ Solves the shooting map equation: F^k(X) - X = 0
 
 ### Taylor Polynomial Evaluation
 
-**Function**: `evaluatetaylor.m`
+**Function**: `evaluate_taylor.m`
 
 Evaluates tensor-valued functions in Taylor basis:
 ```
@@ -278,6 +279,8 @@ Contains:
 - `Pu_image`, `Ps_image`: Parameterized manifold points
 - `all_orbits_u1`, `all_orbits_s1`: Global manifold points
 - `orbits`: Background phase space
+- `Zint`: Crossings of the stable and unstable manifolds near the periodic point
+- `ang`: Splitting angle (radians) at each crossing
 
 ### Visualizations (`.png` files)
 - Individual manifolds: `table_X/manifoldtabXperYlevZ.png`

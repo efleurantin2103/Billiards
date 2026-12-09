@@ -280,6 +280,45 @@ for k = 1:length(selected_indices_s)
 end
 
 % =========================================================================
+% SECTION 7b: SPLITTING ANGLES AT MANIFOLD CROSSINGS
+% =========================================================================
+% Find transverse crossings of the global unstable/stable manifolds inside
+% a small box around the first periodic point X(1:2), and compute the
+% angle (radians) between the manifolds at each crossing.
+
+L  = num_orbit_steps + 1;
+Ku = length(selected_indices_u);
+Ks = length(selected_indices_s);
+
+% Separate each orbit segment by a NaN column so they are not joined
+U = reshape(all_orbits_u1, 2, L, per, Ku);
+S = reshape(all_orbits_s1, 2, L, per, Ks);
+U(2, :) = mod(U(2, :), 1);
+S(2, :) = mod(S(2, :), 1);
+U = permute(U, [1 4 2 3]);
+S = permute(S, [1 4 2 3]);
+U(:, end+1, :, :) = NaN;
+S(:, end+1, :, :) = NaN;
+Wu = reshape(U, 2, []);
+Ws = reshape(S, 2, []);
+
+% Keep only points within the box (theta distance taken mod 1)
+box = 0.02;
+r0  = X(1);
+th0 = mod(X(2), 1);
+dth = @(th) abs(mod(th - th0 + 0.5, 1) - 0.5);
+Wu(:, abs(Wu(1, :) - r0) > box | dth(Wu(2, :)) > box) = NaN;
+Ws(:, abs(Ws(1, :) - r0) > box | dth(Ws(2, :)) > box) = NaN;
+
+[Zint, ang] = splitting_angles(Wu, Ws, box);
+if isempty(ang)
+    fprintf('No manifold crossings found near X(1:2)\n');
+else
+    fprintf('%d crossings near X(1:2), smallest splitting angle %.3e rad\n', ...
+        numel(ang), min(ang));
+end
+
+% =========================================================================
 % SECTION 8: VISUALIZATION AND OUTPUT
 % =========================================================================
 
@@ -318,7 +357,7 @@ print(fig, '-dpng', '-r300', filename)
 
 filename_mat = fullfile(foldername, [basefilename, '.mat']);
 save(filename_mat, 'orbits', 'X', 'all_orbits_u1', 'all_orbits_s1', ...
-     'Pu_image', 'Ps_image', 'per');
+     'Pu_image', 'Ps_image', 'per', 'Zint', 'ang');
 
 fprintf('Figure saved: %s\n', filename);
 fprintf('Data saved: %s\n', filename_mat);

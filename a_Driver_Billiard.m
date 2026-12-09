@@ -67,6 +67,13 @@ addpath('BilliardIteration/', 'table_0/', 'table_1/', 'table_2/', ...
 coefx = [2, 0.05]; 
 coefy = [1, 0.065];
 
+% TABLE 7 (Label: F) - Many-mode perturbation, coefficients decaying as 1/n^2
+% N = 20; nseq = 1:N;
+% A = 0.03;
+% decay = A ./ nseq.^2;
+% coefx = [1.1, decay];
+% coefy = [1, decay];
+
 % -------------------------------------------------------------------------
 % Combine x and y coefficients into single array
 coef = [coefx; coefy];
@@ -453,6 +460,19 @@ level = 0;
 % tablenum = 3; 
 % per = 30;
 % level = 1;
+
+% -------------------------------------------------------------------------
+% TABLE 7 ORBITS (requires a table_7/ folder for output)
+% -------------------------------------------------------------------------
+
+% TABLE 7 - Period 5, Level 0
+% V = [0.258; 0.43];
+% scale_u = 0.11;
+% scale_s = 0.1;
+% numits = 15;
+% tablenum = 7;
+% per = 5;
+% level = 0;
 
 % =========================================================================
 % SECTION 4: PERIODIC ORBIT COMPUTATION
