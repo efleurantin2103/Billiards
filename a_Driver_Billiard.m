@@ -48,8 +48,8 @@ addpath('BilliardIteration/', 'table_0/', 'table_1/', 'table_2/', ...
 % -------------------------------------------------------------------------
 
 % TABLE 0 (Label: A) - Moderate single-mode perturbation
-% coefx = [1.1, 0.03]; 
-% coefy = [1, 0.03];
+coefx = [1.1, 0.03]; 
+coefy = [1, 0.03];
 
 % TABLE 1 (Label: D) - Stronger single-mode perturbation
 % coefx = [2, 0.04]; 
@@ -64,8 +64,8 @@ addpath('BilliardIteration/', 'table_0/', 'table_1/', 'table_2/', ...
 % coefy = [1, 0.035, 0.0001];
 
 % TABLE 4 (Label: E) - Strong single-mode perturbation
-coefx = [2, 0.05]; 
-coefy = [1, 0.065];
+% coefx = [2, 0.05]; 
+% coefy = [1, 0.065];
 
 % TABLE 7 (Label: F) - Many-mode perturbation, coefficients decaying as 1/n^2
 % N = 20; nseq = 1:N;
@@ -112,13 +112,13 @@ xplotinit = 0.23;     % Initial x-coordinate for plotting reference orbits
 % Period-2 orbits exist for all tables and lie on the vertical symmetry axis
 
 % TABLE 0 - Period 2 (EXACT)
-% V = [0.0; 0.5];  
-% scale_u = 0.48; 
-% scale_s = 0.46; 
-% numits = 6;
-% tablenum = 0; 
-% per = 2; 
-% level = 0;
+V = [0.0; 0.5];  
+scale_u = 0.48; 
+scale_s = 0.46; 
+numits = 6;
+tablenum = 0; 
+per = 2; 
+level = 0;
 
 % TABLE 1 - Period 2 (Set NFFT = 10)
 % V = [0.0; 0.5];  
@@ -411,13 +411,13 @@ xplotinit = 0.23;     % Initial x-coordinate for plotting reference orbits
 
 % TABLE 4 - Period 10, Level 0 (EXACT)
 % Note: Alternative initial guess found: [0; 0.3]
-V = [-0.410647076548679; 0.127496598101885]; 
-scale_u = 0.65;
-scale_s = 0.65; 
-numits = 20; 
-tablenum = 4; 
-per = 10; 
-level = 0;
+% V = [-0.410647076548679; 0.127496598101885]; 
+% scale_u = 0.65;
+% scale_s = 0.65; 
+% numits = 20; 
+% tablenum = 4; 
+% per = 10; 
+% level = 0;
 
 % -------------------------------------------------------------------------
 % PERIOD 30 ORBITS
