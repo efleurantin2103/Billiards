@@ -1,2 +1,6 @@
 *.asv
 .DS_Store
+*.mat
+manifoldtab*.png
+phaseplane[0-9].fig
+full_table_*.jpg
