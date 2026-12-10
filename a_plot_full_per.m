@@ -55,7 +55,7 @@ addpath('table_0/', 'table_1/', 'table_2/', 'table_3/', 'table_4/')
 % =========================================================================
 
 % Select which billiard table to visualize (0, 1, 2, 3, or 4)
-tablenum = 3;  
+tablenum = 4;  
 
 % =========================================================================
 % SECTION 2: LOAD BASE PHASE PLANE FIGURE

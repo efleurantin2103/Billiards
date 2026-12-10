@@ -53,7 +53,7 @@ A = zeros(size(X0));
 [FX, DFX] = newtonPerK_2dmap_mod(coef, X0, A, f, Df, per);
 
 X = X0;
-for n = 1:2
+for n = 1:8
     Delta = -DFX \ FX;
     X = X + Delta;
     [FX, DFX] = newtonPerK_2dmap_mod(coef, X, A, f, Df, per);
